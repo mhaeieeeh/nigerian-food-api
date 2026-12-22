@@ -37,48 +37,60 @@ let foodimages={
 'Asaro (Yam Porridge)':'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4Zy_vlDZoZ5H05zIOvpLXIRLStwrfvuHPXH9X_WwhvCo1nK2wIq5Ez7qh&s=10',
 'Ofensala (White Soup)':'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLW65ew22pjeqxqrOP2kga3k01eUR0Os_iCXkFkItCJYuGPxQwesj4_dk&s=10',
 'Dodo (Fried Plantain)':'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMCAuNXtJz4e_xTLP4a3kE9ymszXVt7y6aaaI9k6exYFOTScFlh3I3YSo&s=10',
+
 }
-const displayfood=(foods)=>{
-      display.innerHTML=''
-    foods.forEach((info,index)=>{
-   let images = foodimages[info.name] || 'https://placehold.co/400x250?text=Food'
-        display.innerHTML+=`
-        <div class="col-md-4 col-lg-3">
-        <img src="${images}" class="img-fluid rounded-top" alt="${info.name}">
-        <div class="card h-100 shadow-sm">
-        <h4 class="card-title">${info.name}</h4>
-        <p class="card-title">${info.description}</p> 
-        <p class="card-title">${info.calories}</p>
-        <p class="card-title">${info.category}</p>
-        <p class="card-text">${info.ingredients}</p>
-        <p class="card-text">${info.isSpicy}</p>
-        <p class="card-text">${info.preparationTime}</p>
-        <p class="card-text">${info.region}</p>
-        <p class="card-text">₦${info.price}</p>
-         <p>
+
+ 
+
+const displayfood = (foods) => {
+    display.innerHTML = '';
+    foods.forEach((info, index) => {
+        let images = foodimages[info.name] || 
+        'https://placehold.co/400x250?text=Food';
+        display.innerHTML += `
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <div class="card food-card h-100 shadow-sm">
+                <img src="${images}" 
+                class="card-img-top food-image" 
+                alt="${info.name}">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold">
+                        ${info.name}
+                    </h5>
+                    <p class="card-text text-muted">
+                        ${info.description}
+                    </p>
+                    <h5 class="text-danger fw-bold">
+                        ₦${info.price}
+                    </h5>
+                    <div id="more${index}" class="d-none">
+                        <p><strong>Calories:</strong> ${info.calories}</p>
+                        <p><strong>Category:</strong> ${info.category}</p>
+                        <p><strong>Ingredients:</strong> ${info.ingredients}</p>
+                        <p><strong>Spicy:</strong> ${info.isSpicy ? 'Yes 🌶️' : 'No'}</p>
+                        <p><strong>Preparation:</strong> ${info.preparationTime}</p>
+                        <p><strong>Region:</strong> ${info.region}</p>
+                        <p>
                             ${info.isVegetarian ? '🥬 Vegetarian' : ''}
                             ${info.isSpicy ? '🌶️ Spicy' : ''}
                         </p>
-
-                        <button class="btn btn-outline-danger favorite-btn"
-                        data-name="${encodeURIComponent(info.name)}">
-                            ${favorites.includes(info.name) ? '❤️ Saved' : '♡ Add to Favorites'}
-                        </button>
+                    </div>
+                    <button class="btn btn-outline-secondary mb-2"
+                    onclick="showmore(${index}, this)">
+                        Show More
+                    </button>
+                    <button class="btn btn-outline-danger favorite-btn mt-auto"
+                    data-name="${encodeURIComponent(info.name)}">
+                        ${favorites.includes(info.name) ? '❤️ Saved' : '♡ Add to Favorites'}
+                    </button>
+                </div>
+            </div>
         </div>
-        </div>
-        `
-        
-    })
-    // <h4 class="card-title">${index+1}</h4>
-}
+        `;
+    });
+};
 
-        // let foods= JSON.parse(localStorage.getItem('foods')) ||[]
-// const getinfo=async ()=>{
-//     const response=await fetch(apiurl)
-//     const newresponse=await response.json()
-//      localStorage.setItem('foods', JSON.stringify(newresponse))
-//     displayfood(newresponse.data)
-// }
+
 
 let savedfoods = JSON.parse(localStorage.getItem('foods'))
 
@@ -209,3 +221,24 @@ region.innerHTML = '<option value="">All Regions</option>'
 document.getElementById('vegetarian').addEventListener('change', applyFilters)
 
 document.getElementById('spicy').addEventListener('change', applyFilters)
+
+
+const showmore = (index, button) => {
+
+    let more = document.getElementById(`more${index}`);
+
+    if (more.classList.contains('d-none')) {
+
+        more.classList.remove('d-none');
+
+        button.innerText = 'Show Less';
+
+    } else {
+
+        more.classList.add('d-none');
+
+        button.innerText = 'Show More';
+
+    }
+
+};

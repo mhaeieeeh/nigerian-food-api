@@ -1,0 +1,38 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+#display {
+    row-gap: 25px;
+}
+
+.food-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.food-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12) !important;
+}
+
+.food-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.food-card .card-body {
+    padding: 18px;
+}
+
+.food-card .card-title {
+    font-size: 20px;
+}
+
+.food-card .card-text {
+    color: #666;
+}
